@@ -6,7 +6,7 @@ namespace ComputerRepairAccounting.Forms;
 
 public partial class WarehouseEditForm : Form
 {
-    public WarehouseEditForm() : this(new WarehouseRepository()) { Name = GetType().Name; }
+    public WarehouseEditForm() { InitializeComponent(); }
 
     public WarehouseEditForm(IWarehouseRepository repository, int? id = null)
     {

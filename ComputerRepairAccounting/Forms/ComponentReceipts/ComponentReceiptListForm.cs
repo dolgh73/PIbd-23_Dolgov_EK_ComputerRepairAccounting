@@ -1,11 +1,11 @@
-﻿using ComputerRepairAccounting.Repositories;
+using ComputerRepairAccounting.Repositories;
 using ComputerRepairAccounting.Interfaces;
 
 namespace ComputerRepairAccounting.Forms;
 
 public partial class ComponentReceiptListForm : Form
 {
-    public ComponentReceiptListForm() : this(new ComponentReceiptRepository(), new ComponentRepository()) { Name = GetType().Name; }
+    public ComponentReceiptListForm() { InitializeComponent(); }
 
     public ComponentReceiptListForm(IComponentReceiptRepository repository, IComponentRepository components)
     {
@@ -35,3 +35,4 @@ public partial class ComponentReceiptListForm : Form
         refresh();
     }
 }
+

@@ -1,8 +1,14 @@
-﻿namespace ComputerRepairAccounting.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+namespace ComputerRepairAccounting.Entities;
 
 public class Component
 {
+    public Component() { }
+    [Key]
     public int Id { get; private set; }
+    [Required]
+    [MaxLength(200)]
     public string Name { get; private set; } = string.Empty;
     public string Description { get; private set; } = string.Empty;
 

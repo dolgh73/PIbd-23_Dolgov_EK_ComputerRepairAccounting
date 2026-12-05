@@ -6,7 +6,7 @@ namespace ComputerRepairAccounting.Forms;
 
 public partial class ComponentReceiptEditForm : Form
 {
-    public ComponentReceiptEditForm() : this(new ComponentReceiptRepository(), new ComponentRepository()) { Name = GetType().Name; }
+    public ComponentReceiptEditForm() { InitializeComponent(); }
 
     public ComponentReceiptEditForm(IComponentReceiptRepository repository, IComponentRepository components)
     {

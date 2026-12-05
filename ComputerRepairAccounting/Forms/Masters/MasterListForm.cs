@@ -1,13 +1,13 @@
-﻿using ComputerRepairAccounting.Repositories;
+using ComputerRepairAccounting.Repositories;
 using ComputerRepairAccounting.Interfaces;
 
 namespace ComputerRepairAccounting.Forms;
 
 public partial class MasterListForm : Form
 {
-    public MasterListForm() : this(new MasterRepository()) { Name = GetType().Name; }
+    public MasterListForm() { InitializeComponent(); }
 
-    private readonly IMasterRepository _repository;
+    private readonly IMasterRepository _repository = null!;
     public MasterListForm(IMasterRepository repository)
     {
         InitializeComponent();
@@ -38,3 +38,4 @@ public partial class MasterListForm : Form
         refresh();
     }
 }
+

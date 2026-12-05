@@ -1,7 +1,10 @@
-﻿namespace ComputerRepairAccounting.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+namespace ComputerRepairAccounting.Entities;
 
 public class ComponentQuantity
 {
+    public ComponentQuantity() { }
     public int ComponentId { get; private set; }
     public int Quantity { get; private set; }
 

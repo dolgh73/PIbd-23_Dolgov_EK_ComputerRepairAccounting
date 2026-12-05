@@ -1,7 +1,11 @@
-﻿namespace ComputerRepairAccounting.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+namespace ComputerRepairAccounting.Entities;
 
 public class DevicePlacement
 {
+    public DevicePlacement() { }
+    [Key]
     public int Id { get; private set; }
     public int RepairId { get; private set; }
     public int WarehouseId { get; private set; }
@@ -13,6 +17,6 @@ public class DevicePlacement
         if (repairId <= 0 || warehouseId <= 0 || placeNumber <= 0)
             throw new ArgumentException("Выберите ремонт, склад и номер места.");
         return new DevicePlacement { Id = id, RepairId = repairId, WarehouseId = warehouseId,
-            PlaceNumber = placeNumber, PlacementDate = DateTime.Now };
+            PlaceNumber = placeNumber, PlacementDate = DateTime.UtcNow };
     }
 }

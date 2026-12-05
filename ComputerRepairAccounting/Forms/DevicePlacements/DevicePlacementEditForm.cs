@@ -6,7 +6,7 @@ namespace ComputerRepairAccounting.Forms;
 
 public partial class DevicePlacementEditForm : Form
 {
-    public DevicePlacementEditForm() : this(new DevicePlacementRepository(), new RepairRepository(), new WarehouseRepository()) { Name = GetType().Name; }
+    public DevicePlacementEditForm() { InitializeComponent(); }
 
     public DevicePlacementEditForm(IDevicePlacementRepository repository, IRepairRepository repairs, IWarehouseRepository warehouses)
     {
