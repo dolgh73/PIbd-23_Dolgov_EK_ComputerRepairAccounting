@@ -17,9 +17,15 @@ internal static class Program
         ApplicationConfiguration.Initialize();
         var configuration = new ConfigurationBuilder().SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json").Build();
+        var logsDirectory = Path.Combine(AppContext.BaseDirectory, "Logs");
+        Directory.CreateDirectory(logsDirectory);
+        configuration["Serilog:WriteTo:0:Args:path"] = Path.Combine(logsDirectory, "repair-.log");
+        configuration["Serilog:WriteTo:0:Args:shared"] = "true";
         Log.Logger = new LoggerConfiguration().ReadFrom.Configuration(configuration).CreateLogger();
         try
         {
+            Log.Information("Приложение запущено. Папка логов: {LogsDirectory}", logsDirectory);
+            if (!RequestDatabasePassword()) return;
             using var container = CreateContainer();
             if (args.Contains("--migrate"))
             {
@@ -36,6 +42,35 @@ internal static class Program
             MessageBox.Show(error.Message, "Ошибка запуска");
         }
         finally { Log.CloseAndFlush(); }
+    }
+    private static bool RequestDatabasePassword()
+    {
+        var configuration = new ConfigurationBuilder().SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json")
+            .AddJsonFile("appsettings.local.json", optional: true).Build();
+        var connectionString = Environment.GetEnvironmentVariable("COMPUTER_REPAIR_CONNECTION")
+            ?? configuration.GetConnectionString("RepairDatabase");
+        var connection = new Npgsql.NpgsqlConnectionStringBuilder(connectionString);
+        if (!string.IsNullOrEmpty(connection.Password)
+            || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PGPASSWORD"))) return true;
+
+        using var dialog = new Form
+        {
+            Text = "Подключение к базе данных", ClientSize = new Size(380, 145),
+            FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterScreen,
+            MaximizeBox = false, MinimizeBox = false
+        };
+        var label = new Label { Text = "Введите пароль PostgreSQL:", AutoSize = true, Location = new Point(20, 20) };
+        var password = new TextBox { UseSystemPasswordChar = true, Location = new Point(20, 48), Width = 340 };
+        var connect = new Button { Text = "Подключиться", Location = new Point(120, 95), Width = 130, DialogResult = DialogResult.OK };
+        var cancel = new Button { Text = "Отмена", Location = new Point(260, 95), Width = 100, DialogResult = DialogResult.Cancel };
+        dialog.Controls.AddRange([label, password, connect, cancel]);
+        dialog.AcceptButton = connect;
+        dialog.CancelButton = cancel;
+        dialog.Shown += (_, _) => password.Focus();
+        if (dialog.ShowDialog() != DialogResult.OK || string.IsNullOrEmpty(password.Text)) return false;
+        Environment.SetEnvironmentVariable("PGPASSWORD", password.Text);
+        return true;
     }
     private static IUnityContainer CreateContainer()
     {

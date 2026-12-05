@@ -1,4 +1,4 @@
-﻿using ComputerRepairAccounting.Data;
+using ComputerRepairAccounting.Data;
 using ComputerRepairAccounting.Entities;
 using ComputerRepairAccounting.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +39,14 @@ public class ComponentReceiptRepository : IComponentReceiptRepository
         }
         catch (Exception error)
         {
+            try
+            {
+                transaction.Rollback();
+            }
+            catch (Exception rollbackError)
+            {
+                _logger.Error(rollbackError, "Ошибка отката транзакции");
+            }
             _logger.Error(error, "Ошибка создания ComponentReceipt");
             throw;
         }
