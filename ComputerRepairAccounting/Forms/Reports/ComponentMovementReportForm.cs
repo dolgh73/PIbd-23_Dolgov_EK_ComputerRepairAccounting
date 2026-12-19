@@ -23,11 +23,9 @@ public partial class ComponentMovementReportForm : Form
             componentsComboBox.DisplayMember = "Name";
             componentsComboBox.ValueMember = "Id";
             componentsComboBox.DataSource = _components.ReadAll().OrderBy(x => x.Name)
-                .Select(x => new { x.Id, Name = $"{x.Name} (код {x.Id})" }).ToList();
-            componentsComboBox.SelectedIndex = -1;
-            generateButton.Enabled = componentsComboBox.Items.Count > 0;
-            if (componentsComboBox.Items.Count == 0)
-                MessageBox.Show(this, "Сначала добавьте комплектующее в справочник.", "Нет объектов для отчёта");
+                .Select(x => new { x.Id, Name = $"{x.Name} (код {x.Id})" })
+                .Prepend(new { Id = 0, Name = "Все комплектующие" }).ToList();
+            componentsComboBox.SelectedIndex = 0;
         }
         catch (Exception error)
         {
@@ -42,11 +40,11 @@ public partial class ComponentMovementReportForm : Form
         {
             if (fromDatePicker.Value.Date > toDatePicker.Value.Date)
                 throw new ArgumentException("Начало периода не может быть позже окончания.");
-            if (componentsComboBox.SelectedValue is not int id || id <= 0) throw new ArgumentException("Выберите комплектующее.");
+            var id = componentsComboBox.SelectedValue is int selectedId ? selectedId : 0;
             using var dialog = new SaveFileDialog { Filter = "Книга Excel (*.xlsx)|*.xlsx", DefaultExt = "xlsx",
-                AddExtension = true, FileName = $"Движение комплектующего {id}.xlsx", OverwritePrompt = true };
+                AddExtension = true, FileName = id == 0 ? "Движение комплектующих.xlsx" : $"Движение комплектующего {id}.xlsx", OverwritePrompt = true };
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
-            _report.Generate(dialog.FileName, fromDatePicker.Value.Date, toDatePicker.Value.Date, id);
+            _report.Generate(dialog.FileName, fromDatePicker.Value.Date, toDatePicker.Value.Date, id == 0 ? null : id);
             MessageBox.Show(this, "Отчёт сохранён.", "Готово", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception error)
