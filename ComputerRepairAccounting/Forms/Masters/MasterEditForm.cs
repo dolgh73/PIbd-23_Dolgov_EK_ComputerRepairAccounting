@@ -7,7 +7,7 @@ namespace ComputerRepairAccounting.Forms;
 
 public partial class MasterEditForm : Form
 {
-    public MasterEditForm() : this(new MasterRepository()) { Name = GetType().Name; }
+    public MasterEditForm() { InitializeComponent(); }
 
     public MasterEditForm(IMasterRepository repository, int? id = null)
     {

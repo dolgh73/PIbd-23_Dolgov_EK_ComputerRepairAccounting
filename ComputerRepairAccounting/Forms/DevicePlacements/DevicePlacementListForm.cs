@@ -1,11 +1,11 @@
-﻿using ComputerRepairAccounting.Repositories;
+using ComputerRepairAccounting.Repositories;
 using ComputerRepairAccounting.Interfaces;
 
 namespace ComputerRepairAccounting.Forms;
 
 public partial class DevicePlacementListForm : Form
 {
-    public DevicePlacementListForm() : this(new DevicePlacementRepository(), new RepairRepository(), new WarehouseRepository()) { Name = GetType().Name; }
+    public DevicePlacementListForm() { InitializeComponent(); }
 
     public DevicePlacementListForm(IDevicePlacementRepository repository, IRepairRepository repairs, IWarehouseRepository warehouses)
     {
@@ -36,3 +36,4 @@ public partial class DevicePlacementListForm : Form
         refresh();
     }
 }
+

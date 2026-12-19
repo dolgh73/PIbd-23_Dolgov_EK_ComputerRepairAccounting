@@ -1,13 +1,13 @@
-﻿using ComputerRepairAccounting.Repositories;
+using ComputerRepairAccounting.Repositories;
 using ComputerRepairAccounting.Interfaces;
 
 namespace ComputerRepairAccounting.Forms;
 
 public partial class WarehouseListForm : Form
 {
-    public WarehouseListForm() : this(new WarehouseRepository()) { Name = GetType().Name; }
+    public WarehouseListForm() { InitializeComponent(); }
 
-    private readonly IWarehouseRepository _repository;
+    private readonly IWarehouseRepository _repository = null!;
     public WarehouseListForm(IWarehouseRepository repository)
     {
         InitializeComponent();
@@ -38,3 +38,4 @@ public partial class WarehouseListForm : Form
         refresh();
     }
 }
+

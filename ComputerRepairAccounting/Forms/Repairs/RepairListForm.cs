@@ -1,11 +1,11 @@
-﻿using ComputerRepairAccounting.Repositories;
+using ComputerRepairAccounting.Repositories;
 using ComputerRepairAccounting.Interfaces;
 
 namespace ComputerRepairAccounting.Forms;
 
 public partial class RepairListForm : Form
 {
-    public RepairListForm() : this(new RepairRepository(), new MasterRepository(), new ComponentRepository()) { Name = GetType().Name; }
+    public RepairListForm() { InitializeComponent(); }
 
     public RepairListForm(IRepairRepository repository, IMasterRepository masters, IComponentRepository components)
     {
@@ -35,3 +35,4 @@ public partial class RepairListForm : Form
         refresh();
     }
 }
+

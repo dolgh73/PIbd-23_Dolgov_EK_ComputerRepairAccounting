@@ -1,16 +1,25 @@
-﻿using ComputerRepairAccounting.Entities.Enums;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using ComputerRepairAccounting.Entities.Enums;
 
 namespace ComputerRepairAccounting.Entities;
 
 public class Repair
 {
+    public Repair() { }
+    [Key]
     public int Id { get; private set; }
     public int MasterId { get; private set; }
+    [ForeignKey(nameof(MasterId))]
+    public Master? Master { get; private set; }
+    [Required]
+    [MaxLength(200)]
     public string DeviceName { get; private set; } = string.Empty;
     public RepairType RepairType { get; private set; }
+    [Column(TypeName = "numeric(12,2)")]
     public decimal Revenue { get; private set; }
     public DateTime RepairDate { get; private set; }
-    public IReadOnlyList<ComponentQuantity> Components { get; private set; } = [];
+    public List<ComponentQuantity> Components { get; private set; } = [];
 
     public static Repair CreateOperation(int id, int masterId, string deviceName, RepairType repairType,
         decimal revenue, IEnumerable<ComponentQuantity> components)
@@ -28,6 +37,7 @@ public class Repair
         if (items.Select(x => x.ComponentId).Distinct().Count() != items.Count)
             throw new ArgumentException("Комплектующие не должны повторяться.");
         return new Repair { Id = id, MasterId = masterId, DeviceName = deviceName.Trim(),
-            RepairType = repairType, Revenue = revenue, RepairDate = DateTime.Now, Components = items.AsReadOnly() };
+            RepairType = repairType, Revenue = revenue, RepairDate = DateTime.UtcNow, Components = items };
     }
 }
+

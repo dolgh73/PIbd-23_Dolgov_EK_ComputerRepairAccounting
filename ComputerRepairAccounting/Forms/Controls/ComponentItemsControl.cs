@@ -1,4 +1,4 @@
-﻿using ComputerRepairAccounting.Repositories;
+using ComputerRepairAccounting.Repositories;
 using ComputerRepairAccounting.Entities;
 using ComputerRepairAccounting.Interfaces;
 
@@ -6,15 +6,15 @@ namespace ComputerRepairAccounting.Forms;
 
 public class ComponentItemsControl : UserControl
 {
-    public ComponentItemsControl() : this(new ComponentRepository()) { Name = GetType().Name; }
+    public ComponentItemsControl(IComponentRepository repository) : this() { BindComponents(repository); }
 
     private readonly DataGridView _itemsGrid = new() { Dock = DockStyle.Fill, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
-    public ComponentItemsControl(IComponentRepository repository)
+    public ComponentItemsControl()
     {
         Height = 200;
         Controls.Add(_itemsGrid);
         _itemsGrid.Columns.Add(new DataGridViewComboBoxColumn { Name = "Component", HeaderText = "Комплектующее",
-            DataSource = repository.ReadAll().ToList(), DisplayMember = "Name", ValueMember = "Id" });
+            DataSource = new List<Component>(), DisplayMember = "Name", ValueMember = "Id" });
         _itemsGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "Quantity", HeaderText = "Количество" });
         _itemsGrid.DataError += (_, e) => { e.ThrowException = false; MessageBox.Show("Выберите комплектующее из списка."); };
     }
