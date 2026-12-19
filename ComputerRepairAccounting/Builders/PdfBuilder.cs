@@ -51,7 +51,7 @@ public class PdfBuilder
         var labels = chart.XValues.AddXSeries();
         labels.Add(data.Select((_, index) => (index + 1).ToString()).ToArray());
         chart.BottomArea.AddLegend();
-        for (var i = 0; i < data.Count; i++) AddText($"{i + 1}. {data[i].Caption}: {data[i].Value:0} ремонтов");
+        for (var i = 0; i < data.Count; i++) AddText($"{i + 1}. {data[i].Caption}. Количество ремонтов: {data[i].Value:0}.");
         return this;
     }
 
