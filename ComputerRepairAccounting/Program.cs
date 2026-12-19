@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Serilog;
 using ComputerRepairAccounting.Interfaces;
 using ComputerRepairAccounting.Repositories;
+using ComputerRepairAccounting.Reports;
 using Unity;
 using Unity.Lifetime;
 
@@ -78,6 +79,9 @@ internal static class Program
         container.RegisterType<DataContext>();
         container.RegisterInstance<ILogger>(Log.Logger);
         container.RegisterInstance<Func<DataContext>>(() => container.Resolve<DataContext>());
+        container.RegisterType<DirectoryReport>();
+        container.RegisterType<ComponentMovementReport>();
+        container.RegisterType<RepairChartReport>();
 
         container.RegisterType<IMasterRepository, MasterRepository>(new ContainerControlledLifetimeManager());
         container.RegisterType<IComponentRepository, ComponentRepository>(new ContainerControlledLifetimeManager());

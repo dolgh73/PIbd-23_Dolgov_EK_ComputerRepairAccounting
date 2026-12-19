@@ -23,6 +23,9 @@ public partial class MainForm : Form
     private void ReceiptsMenuItem_Click(object? sender, EventArgs e) => OpenForm<ComponentReceiptListForm>();
     private void RepairsMenuItem_Click(object? sender, EventArgs e) => OpenForm<RepairListForm>();
     private void PlacementsMenuItem_Click(object? sender, EventArgs e) => OpenForm<DevicePlacementListForm>();
+    private void DirectoryReportMenuItem_Click(object? sender, EventArgs e) => OpenForm<DirectoryReportForm>();
+    private void ComponentMovementReportMenuItem_Click(object? sender, EventArgs e) => OpenForm<ComponentMovementReportForm>();
+    private void RepairChartReportMenuItem_Click(object? sender, EventArgs e) => OpenForm<RepairChartReportForm>();
 
     private void OpenForm<T>() where T : Form
     {

@@ -85,5 +85,16 @@
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="appsettings.local.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Forms\Reports\DirectoryReportForm.Designer.cs">
+      <DependentUpon>DirectoryReportForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\Reports\ComponentMovementReportForm.Designer.cs">
+      <DependentUpon>ComponentMovementReportForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\Reports\RepairChartReportForm.Designer.cs">
+      <DependentUpon>RepairChartReportForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
 </Project>
 
