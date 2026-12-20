@@ -498,3 +498,9 @@ appsettings.local.json
 *.vpp.lck
 *.vpp.bak_*
 *.vbak
+
+# Generated reports
+*.docx
+*.xlsx
+*.pdf
+ReportsOutput/

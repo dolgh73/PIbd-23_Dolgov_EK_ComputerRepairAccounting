@@ -13,6 +13,9 @@ partial class MainForm
     private ToolStripMenuItem receiptsMenuItem = null!;
     private ToolStripMenuItem repairsMenuItem = null!;
     private ToolStripMenuItem placementsMenuItem = null!;
+    private ToolStripMenuItem directoryReportMenuItem = null!;
+    private ToolStripMenuItem componentMovementReportMenuItem = null!;
+    private ToolStripMenuItem repairChartReportMenuItem = null!;
 
     private void InitializeComponent()
     {
@@ -23,6 +26,13 @@ partial class MainForm
         reportsMenu = new ToolStripMenuItem();
         reportsMenu.Name = "reportsMenu";
         reportsMenu.Text = "Отчёты";
+        directoryReportMenuItem = new ToolStripMenuItem { Name = "directoryReportMenuItem", Text = "Справочники — Word" };
+        componentMovementReportMenuItem = new ToolStripMenuItem { Name = "componentMovementReportMenuItem", Text = "Движение комплектующих — Excel" };
+        repairChartReportMenuItem = new ToolStripMenuItem { Name = "repairChartReportMenuItem", Text = "Ремонты по мастерам — PDF" };
+        directoryReportMenuItem.Click += DirectoryReportMenuItem_Click;
+        componentMovementReportMenuItem.Click += ComponentMovementReportMenuItem_Click;
+        repairChartReportMenuItem.Click += RepairChartReportMenuItem_Click;
+        reportsMenu.DropDownItems.AddRange([directoryReportMenuItem, componentMovementReportMenuItem, repairChartReportMenuItem]);
         mastersMenuItem = new ToolStripMenuItem();
         componentsMenuItem = new ToolStripMenuItem();
         warehousesMenuItem = new ToolStripMenuItem();
